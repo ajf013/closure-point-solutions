@@ -40,11 +40,11 @@ const CTA = () => {
             
             <div className="cta-ct">
               <Phone size={16} /> 
-              <a href="tel:+919940828907">+91 9940828907</a>
+              <a href="tel:+919113811578">+91 9113811578</a>
               <button 
                 type="button"
                 className="cta-copy-btn" 
-                onClick={() => copyToClipboard('phone', '+919940828907')}
+                onClick={() => copyToClipboard('phone', '+919113811578')}
                 title="Copy phone number"
                 aria-label="Copy phone number"
               >
