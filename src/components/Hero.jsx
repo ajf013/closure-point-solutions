@@ -1,41 +1,70 @@
 import React from 'react';
-import { ArrowRight, ChevronDown } from 'lucide-react';
-import './Hero.css';
-
+import { ArrowRight } from 'lucide-react';
 import AnimatedNumber from './AnimatedNumber';
-import Typewriter from './Typewriter';
+import { trackEvent } from '../utils/analytics';
+import heroAvif1200 from '../assets/images/hero-operations-team-1200.avif';
+import heroAvif800 from '../assets/images/hero-operations-team-800.avif';
+import heroWebp1200 from '../assets/images/hero-operations-team-1200.webp';
+import heroWebp800 from '../assets/images/hero-operations-team-800.webp';
+import heroJpg from '../assets/images/hero-operations-team.jpg';
+import './Hero.css';
 
 const Hero = () => {
   return (
     <section id="hero" className="hero-section">
       <div className="hero-grid">
         <div className="hero-left">
-          <div className="hero-content" data-aos="fade-right" data-aos-duration="1000">
-            <div className="hero-eyebrow">
-              SPECIALIST RECRUITMENT & STAFFING
-            </div>
+          <div className="hero-content">
+            <p className="hero-eyebrow">Specialist Recruitment &amp; Staffing</p>
             <h1 className="hero-hl">
-              <Typewriter text="Hiring " speed={70} delay={200} /> 
-              <em><Typewriter text="Excellence" speed={70} delay={700} /></em> <br />
-              <Typewriter text="for Niche " speed={70} delay={1400} /> 
-              <em><Typewriter text="Sectors." speed={70} delay={2100} /></em>
+              Hiring <em>Excellence</em>
+              <br />
+              for Niche <em>Sectors.</em>
             </h1>
             <p className="hero-sub">
-              End-to-end talent solutions for Supply Chain, E-Commerce & Real Estate — powered by AI and deep niche expertise.
+              End-to-end talent solutions for Supply Chain, E-Commerce, and Real Estate across India, delivered with domain rigor and AI screening speed.
             </p>
             <div className="hero-btns">
-              <a href="#cta" className="btn-p">
-                Start Hiring <ArrowRight size={18} />
+              <a
+                href="#cta"
+                className="btn-p"
+                onClick={() => trackEvent('cta_click', { location: 'hero' })}
+              >
+                Request a 48h Shortlist <ArrowRight size={18} aria-hidden="true" />
               </a>
-              <a href="#services" className="btn-g">
-                Our Services <ChevronDown size={16} />
+              <a href="#services" className="hero-secondary-link">
+                Explore Services
               </a>
             </div>
           </div>
         </div>
-        
+
         <div className="hero-right">
-          <div className="hero-stats-panel" data-aos="fade-left" data-aos-duration="1000">
+          <div className="hero-photo-frame">
+            <picture>
+              <source
+                type="image/avif"
+                srcSet={`${heroAvif800} 800w, ${heroAvif1200} 1200w`}
+                sizes="(max-width: 1100px) 100vw, 45vw"
+              />
+              <source
+                type="image/webp"
+                srcSet={`${heroWebp800} 800w, ${heroWebp1200} 1200w`}
+                sizes="(max-width: 1100px) 100vw, 45vw"
+              />
+              <img
+                src={heroJpg}
+                alt="Closure Point Solutions recruitment and operations leaders reviewing supply chain talent analytics"
+                width="1200"
+                height="900"
+                fetchPriority="high"
+                decoding="async"
+                className="hero-photo"
+              />
+            </picture>
+          </div>
+
+          <div className="hero-stats-panel">
             <div className="stat-main">
               <div className="stat-n">
                 <AnimatedNumber end={48} suffix="h" />
@@ -59,7 +88,7 @@ const Hero = () => {
                 <div className="stat-n">
                   <AnimatedNumber end={3} />
                 </div>
-                <div className="stat-l">Niche Industries</div>
+                <div className="stat-l">Core Niche Sectors</div>
               </div>
               <div className="stat-box">
                 <div className="stat-n">

@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /agent-portal
 
 Sitemap: https://closurepointsolutions.com/sitemap.xml

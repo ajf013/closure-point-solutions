@@ -1,40 +1,84 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+
+const SITEMAP_ROUTES = [
+  { path: '/', changefreq: 'monthly', priority: '1.0' },
+  { path: '/privacy-policy', changefreq: 'yearly', priority: '0.5' },
+  { path: '/terms-of-service', changefreq: 'yearly', priority: '0.5' },
+  { path: '/cookie-policy', changefreq: 'yearly', priority: '0.5' },
+  { path: '/disclaimer', changefreq: 'yearly', priority: '0.5' },
+];
+
+function sitemapGeneratorPlugin() {
+  return {
+    name: 'cps-sitemap-generator',
+    buildStart() {
+      const today = new Date().toISOString().slice(0, 10);
+      const urls = SITEMAP_ROUTES.map(
+        (r) => `  <url>
+    <loc>https://closurepointsolutions.com${r.path}</loc>
+    <lastmod>${today}</lastmod>
+    <changefreq>${r.changefreq}</changefreq>
+    <priority>${r.priority}</priority>
+  </url>`
+      ).join('\n');
+
+      const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
+      fs.writeFileSync(path.resolve(__dirname, 'public/sitemap.xml'), xml, 'utf8');
+    },
+  };
+}
 
 // https://vite.dev/config/
 export default defineConfig({
   plugins: [
     react(),
+    sitemapGeneratorPlugin(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['logo.png', 'robots.txt', 'sitemap.xml'],
+      includeAssets: [
+        'favicon.ico',
+        'favicon.svg',
+        'apple-touch-icon.png',
+        'og-image.png',
+        'logo-mark.webp',
+        'robots.txt',
+        'sitemap.xml',
+      ],
       manifest: {
         name: 'Closure Point Solutions',
         short_name: 'ClosurePoint',
-        description: 'Expert Vendor Management, Recruitment, and Manpower Supply services to streamline operations and scale your business.',
-        theme_color: '#dcedc8',
-        background_color: '#ffffff',
+        description:
+          'Specialist recruitment, contract staffing, and RPO services for Supply Chain, E-Commerce, and Real Estate.',
+        theme_color: '#1b2e0b',
+        background_color: '#f1f8e9',
         display: 'standalone',
+        start_url: '/',
         icons: [
           {
-            src: '/logo.png',
+            src: '/icon-192.png',
             sizes: '192x192',
-            type: 'image/png'
+            type: 'image/png',
           },
           {
-            src: '/logo.png',
-            sizes: '512x512',
-            type: 'image/png'
-          },
-          {
-            src: '/logo.png',
+            src: '/icon-512.png',
             sizes: '512x512',
             type: 'image/png',
-            purpose: 'any maskable'
-          }
-        ]
-      }
-    })
+          },
+          {
+            src: '/icon-maskable-512.png',
+            sizes: '512x512',
+            type: 'image/png',
+            purpose: 'any maskable',
+          },
+        ],
+      },
+    }),
   ],
 })

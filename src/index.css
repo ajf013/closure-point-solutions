@@ -1,25 +1,27 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;700&family=DM+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap');
-
 :root {
-  /* Enhanced Pista Green Palette - High Contrast */
-  --primary: #1b2e0b; 
+  /* Pista & Forest Olive Palette - WCAG AA Verified */
+  --primary: #1b2e0b;
   --secondary: #3d5a25;
   --accent: #558b2f;
+  --accent-on-dark: #a8d481;
   --text-primary: #0a0a0a;
   --text-secondary: #2c2c2c;
+  --text-on-dark: #f5f9f1;
+  --text-on-dark-muted: rgba(245, 249, 241, 0.84);
+  --rule-on-dark: rgba(245, 249, 241, 0.16);
   --bg-dark: #f1f8e9;
-  --bg-card: rgba(255, 255, 255, 0.7);
+  --bg-card: rgba(255, 255, 255, 0.78);
   --glass-border: rgba(0, 0, 0, 0.08);
   --glow: 0 0 20px rgba(85, 139, 47, 0.2);
-  
+
   --ff-d: 'Playfair Display', Georgia, serif;
-  --ff-b: 'Outfit', sans-serif;
-  --ff-m: 'DM Mono', monospace;
-  
+  --ff-b: 'Outfit', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --ff-m: 'DM Mono', ui-monospace, SFMono-Regular, monospace;
+
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-  
-  --section-padding: 8rem 0;
+
+  --section-padding: 7.5rem 0;
   --container-max: 1200px;
 }
 
@@ -64,6 +66,41 @@ body::before {
   100% { background-position: 0% 50%; }
 }
 
+/* Smooth Barba-style Route Transitions */
+.page-transition {
+  animation: pageReveal 0.38s var(--ease) both;
+}
+
+@keyframes pageReveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@supports (view-transition-name: none) {
+  ::view-transition-old(root) {
+    animation: fadeOut 180ms ease-out;
+  }
+  ::view-transition-new(root) {
+    animation: fadeIn 240ms var(--ease);
+  }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--ff-d);
   line-height: 1.15;
@@ -71,13 +108,13 @@ h1, h2, h3, h4, h5, h6 {
   color: var(--primary);
 }
 
-h1 { font-size: clamp(3rem, 6vw, 5rem); }
-h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
-h3 { font-size: clamp(1.8rem, 3vw, 2.5rem); }
+h1 { font-size: clamp(2.8rem, 6vw, 5rem); }
+h2 { font-size: clamp(2.2rem, 4.5vw, 3.8rem); }
+h3 { font-size: clamp(1.5rem, 2.5vw, 2.2rem); }
 
 p {
   line-height: 1.8;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
 }
 
 a {
@@ -99,7 +136,6 @@ a {
   overflow: hidden;
 }
 
-/* Restored Utilities */
 .glass {
   background: rgba(255, 255, 255, 0.4);
   backdrop-filter: blur(18px);
@@ -110,27 +146,36 @@ a {
 .btn-p {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.55rem;
+  min-height: 48px;
   padding: 0.85rem 1.9rem;
   background: var(--primary);
   color: #fff;
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-size: 0.92rem;
+  font-weight: 600;
   border-radius: 100px;
-  box-shadow: 0 4px 18px rgba(45, 62, 29, 0.28);
+  border: 1.5px solid var(--primary);
+  box-shadow: 0 4px 18px rgba(45, 62, 29, 0.24);
   transition: all 0.3s var(--spring);
+  cursor: pointer;
 }
 
 .btn-p:hover {
   background: var(--secondary);
+  border-color: var(--secondary);
   transform: translateY(-2px);
-  box-shadow: 0 8px 28px rgba(45, 62, 29, 0.38);
+  box-shadow: 0 8px 28px rgba(45, 62, 29, 0.34);
+}
+
+.btn-p:active {
+  transform: scale(0.98);
 }
 
 .stag {
   font-family: var(--ff-m);
-  font-size: 0.68rem;
-  letter-spacing: 0.15em;
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--primary);
   display: flex;
@@ -147,7 +192,7 @@ a {
 }
 
 .dsp {
-  font-size: clamp(2.2rem, 3.8vw, 4rem);
+  font-size: clamp(2.1rem, 3.8vw, 3.8rem);
   font-weight: 900;
   letter-spacing: -0.03em;
   color: var(--primary);
@@ -156,6 +201,18 @@ a {
 .dsp em {
   font-style: italic;
   color: var(--secondary);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Animations */
@@ -174,20 +231,20 @@ a {
 
 @media (max-width: 1000px) {
   html { font-size: 17px; }
-  .dsp { font-size: clamp(2rem, 5vw, 3.5rem); }
+  .dsp { font-size: clamp(2rem, 5vw, 3.3rem); }
 }
 
 @media (max-width: 768px) {
   html { font-size: 16px; }
-  .container { padding: 0 1.5rem; }
-  :root { --section-padding: 5rem 0; }
-  .dsp { font-size: clamp(2.2rem, 8vw, 3rem); }
-  .stag { font-size: 0.75rem; }
+  .container { padding: 0 1.35rem; }
+  :root { --section-padding: 4.5rem 0; }
+  .dsp { font-size: clamp(2rem, 7.5vw, 2.8rem); }
+  .stag { font-size: 0.74rem; }
 }
 
 @media (max-width: 480px) {
   html { font-size: 15px; }
-  :root { --section-padding: 4.5rem 0; }
+  :root { --section-padding: 4rem 0; }
   .btn-p { width: 100%; justify-content: center; }
 }
 

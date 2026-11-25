@@ -3,14 +3,18 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.jsx'
 
-// Cache Busting Trigger - Force reload once for v2.2
-const APP_VERSION = '2.2';
-if (localStorage.getItem('app_version') !== APP_VERSION) {
-    localStorage.clear();
-    localStorage.setItem('app_version', APP_VERSION);
-    window.location.reload();
+// Track current build version without clearing user preferences (e.g. cookie consent)
+const APP_VERSION = '2.3';
+try {
+  if (window.localStorage.getItem('app_version') !== APP_VERSION) {
+    window.localStorage.setItem('app_version', APP_VERSION);
+  }
+} catch {
+  // Ignore storage errors in restricted environments
 }
 
 createRoot(document.getElementById('root')).render(
+  <StrictMode>
     <App />
+  </StrictMode>
 )

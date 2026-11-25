@@ -2,14 +2,13 @@ import React, { useState, useEffect, useRef } from 'react';
 
 const Typewriter = ({ text, speed = 40, delay = 0, repeatOnInView = true }) => {
   const [displayedText, setDisplayedText] = useState('');
-  const [isInView, setIsInView] = useState(false);
+  const [isInView, setIsInView] = useState(() => !repeatOnInView);
   const containerRef = useRef(null);
   const indexRef = useRef(0);
   const timerRef = useRef(null);
 
   useEffect(() => {
     if (!repeatOnInView) {
-      setIsInView(true);
       return;
     }
 

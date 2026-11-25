@@ -16,6 +16,7 @@ leads.json
 chatbot-backend/.env
 chatbot-backend/leads.json
 chatbot-backend/node_modules
+.netlify
 
 # Editor directories and files
 .vscode/*

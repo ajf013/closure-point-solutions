@@ -5,57 +5,66 @@ import './Footer.css';
 const Footer = () => {
   const currentYear = new Date().getFullYear();
 
+  const openCookieSettings = () => {
+    window.dispatchEvent(new CustomEvent('cps:open-cookie-settings'));
+  };
+
   return (
     <footer className="footer">
       <div className="container">
         <div className="ft-top">
           <div className="ft-info">
-            <Link to="/" className="ft-logo">
-              <img src="/logo.png" alt="CPS" />
+            <Link to="/" viewTransition className="ft-logo">
+              <img src="/logo-mark.webp" alt="" width="40" height="40" loading="lazy" />
               <span>Closure Point Solutions</span>
             </Link>
             <p className="ft-desc">
-              End-to-end talent solutions for Supply Chain, E-Commerce & Real Estate — powered by AI and deep niche expertise.
+              Specialist talent solutions for Supply Chain, E-Commerce, and Real Estate across India.
             </p>
           </div>
 
           <div className="ft-col">
-            <h5>SERVICES</h5>
+            <h2 className="ft-col-title">Services</h2>
             <ul>
-              <li><a href="#services">Full-Time Hiring</a></li>
-              <li><a href="#services">Contract Staffing</a></li>
-              <li><a href="#services">RPO Services</a></li>
-              <li><a href="#services">Recruitment Analytics</a></li>
+              <li><Link to="/#services">Full-Time Hiring</Link></li>
+              <li><Link to="/#services">Contract Staffing</Link></li>
+              <li><Link to="/#services">RPO Services</Link></li>
+              <li><Link to="/#services">Recruitment Analytics</Link></li>
             </ul>
           </div>
 
           <div className="ft-col">
-            <h5>COMPANY</h5>
+            <h2 className="ft-col-title">Company</h2>
             <ul>
-              <li><a href="#industries">Industries</a></li>
-              <li><a href="#process">Our Process</a></li>
-              <li><a href="#why">Why CPS</a></li>
-              <li><a href="#impact">Our Impact</a></li>
+              <li><Link to="/#industries">Industries</Link></li>
+              <li><Link to="/#process">Our Process</Link></li>
+              <li><Link to="/#why">Why CPS</Link></li>
+              <li><Link to="/#impact">Our Impact</Link></li>
             </ul>
           </div>
 
           <div className="ft-col">
-            <h5>CONNECT</h5>
+            <h2 className="ft-col-title">Connect</h2>
             <ul>
-              <li><a href="mailto:info@closurepointsolutions.com">Email Us</a></li>
-              <li><a href="tel:+919940828907">Call Us</a></li>
-              {/* <li><a href="https://linkedin.com" target="_blank" rel="noopener noreferrer">LinkedIn</a></li> */}
+              <li><Link to="/#cta">Request a 48h Shortlist</Link></li>
+              <li><a href="mailto:info@closurepointsolutions.com">info@closurepointsolutions.com</a></li>
+              <li><a href="tel:+919113811578">+91 9113811578</a></li>
             </ul>
           </div>
         </div>
 
         <div className="ft-bottom">
           <p className="ft-copy">
-            © {currentYear} Closure Point Solutions. All rights reserved.
+            &copy; {currentYear} Closure Point Solutions. All rights reserved.
           </p>
           <div className="ft-social">
-            <Link to="/privacy-policy">Privacy</Link>
-            <Link to="/terms-of-service">Terms</Link>
+            <Link to="/privacy-policy" viewTransition>Privacy Policy</Link>
+            <Link to="/terms-of-service" viewTransition>Terms &amp; Conditions</Link>
+            <Link to="/cookie-policy" viewTransition>Cookie Policy</Link>
+            <Link to="/disclaimer" viewTransition>Disclaimer</Link>
+            <button type="button" className="ft-cookie-btn" onClick={openCookieSettings}>
+              Cookie Settings
+            </button>
           </div>
         </div>
       </div>

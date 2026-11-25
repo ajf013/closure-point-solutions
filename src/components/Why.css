@@ -1,23 +1,23 @@
 .why-section {
   background: var(--primary);
-  color: #fff;
-  padding: 8rem 0;
+  color: var(--text-on-dark);
+  padding: 7.5rem 0;
   position: relative;
   overflow: hidden;
   width: 100%;
 }
 
 .why-top {
-  margin-bottom: 4.5rem;
+  margin-bottom: 4rem;
   text-align: left;
 }
 
 .why-stag {
   font-family: var(--ff-m);
-  font-size: 0.7rem;
+  font-size: 0.75rem;
   letter-spacing: 0.15em;
   text-transform: uppercase;
-  color: var(--accent);
+  color: var(--accent-on-dark);
   display: flex;
   align-items: center;
   gap: 0.8rem;
@@ -28,26 +28,26 @@
   display: inline-block;
   width: 1.8rem;
   height: 1px;
-  background: var(--accent);
+  background: var(--accent-on-dark);
 }
 
 .why-hl {
   font-family: var(--ff-d);
   font-size: clamp(2.5rem, 4vw, 4rem);
   font-weight: 700;
-  color: #fff;
+  color: var(--text-on-dark);
   line-height: 1.1;
 }
 
 .why-hl em {
   font-style: italic;
-  color: var(--accent);
+  color: var(--accent-on-dark);
 }
 
 .why-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 3.5rem 2.5rem;
+  gap: 3rem 2.5rem;
 }
 
 .why-card {
@@ -62,7 +62,7 @@
 .why-rule {
   width: 1.5rem;
   height: 2px;
-  background: var(--accent);
+  background: var(--accent-on-dark);
   margin-bottom: 1.2rem;
   transition: width 0.3s var(--ease);
 }
@@ -73,16 +73,16 @@
 
 .why-card-ttl {
   font-family: var(--ff-d);
-  font-size: 1.45rem; /* Increased from 1.25rem */
+  font-size: 1.4rem;
   font-weight: 700;
-  margin-bottom: 0.9rem;
-  color: #fff;
+  margin-bottom: 0.8rem;
+  color: var(--text-on-dark);
 }
 
 .why-card-desc {
-  font-size: 1.1rem; /* Increased from 0.88rem */
-  line-height: 1.8;
-  color: rgba(255, 255, 255, 0.65);
+  font-size: 1.02rem;
+  line-height: 1.75;
+  color: var(--text-on-dark-muted);
 }
 
 @media (max-width: 1100px) {
@@ -90,6 +90,7 @@
 }
 
 @media (max-width: 768px) {
+  .why-section { padding: 5rem 0; }
   .why-grid { gap: 2rem; }
 }
 

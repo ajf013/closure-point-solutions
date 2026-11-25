@@ -1,25 +1,28 @@
 import React from 'react';
-import './Reach.css';
-
+import { MapPin, Award, Zap } from 'lucide-react';
 import AnimatedNumber from './AnimatedNumber';
+import './Reach.css';
 
 const Reach = () => {
   const cards = [
     {
-      title: '📍 Local Talent Intelligence',
+      title: 'Local Talent Intelligence',
       desc: 'Active candidate pipelines in 30+ Tier 2 cities across every sector we serve.',
-      color: 'var(--primary)'
+      color: 'var(--primary)',
+      icon: <MapPin size={20} strokeWidth={1.75} aria-hidden="true" />,
     },
     {
-      title: '🏆 Proven in Non-Metro Markets',
-      desc: 'Successfully closed roles in manufacturing hubs, logistics corridors and real estate growth zones.',
-      color: 'var(--secondary)'
+      title: 'Proven in Non-Metro Markets',
+      desc: 'Successfully closed roles in manufacturing hubs, logistics corridors, and real estate growth zones.',
+      color: 'var(--secondary)',
+      icon: <Award size={20} strokeWidth={1.75} aria-hidden="true" />,
     },
     {
-      title: '🚀 Same Speed. Same Quality.',
-      desc: 'AI tools and niche expertise deliver Tier 1-quality hiring outcomes — wherever you\'re hiring.',
-      color: 'var(--accent)'
-    }
+      title: 'Same Speed. Same Quality.',
+      desc: 'AI screening workflows and niche expertise deliver Tier 1 hiring outcomes wherever you operate.',
+      color: 'var(--accent)',
+      icon: <Zap size={20} strokeWidth={1.75} aria-hidden="true" />,
+    },
   ];
 
   return (
@@ -30,10 +33,10 @@ const Reach = () => {
             <div className="stag">Our Reach</div>
             <h2 className="dsp">Looking to expand to <em>Tier 2 Cities?</em></h2>
             <p className="reach-sub">
-              We love a challenge. Tier 2 is exactly where we thrive.
+              Non-metro hiring is where we thrive.
             </p>
-            <p className="body-text" style={{marginBottom: '2rem'}}>
-              Most staffing firms avoid non-metro markets. We lean in. Closure Point has active talent pipelines, local employer networks, and proven hiring playbooks in 30+ Tier 2 cities across India.
+            <p className="body-text" style={{ marginBottom: '2rem' }}>
+              Most staffing firms avoid non-metro markets. We lean in. Closure Point maintains active talent pipelines, local employer networks, and proven hiring playbooks in 30+ Tier 2 cities across India.
             </p>
             <div className="reach-stats">
               <div className="r-stat">
@@ -59,14 +62,19 @@ const Reach = () => {
 
           <div className="reach-cards">
             {cards.map((card, i) => (
-              <div 
-                key={i} 
-                className="reach-card" 
-                style={{borderLeftColor: card.color}}
+              <div
+                key={card.title}
+                className="reach-card"
+                style={{ borderLeftColor: card.color }}
                 data-aos="fade-left"
-                data-aos-delay={i * 200}
+                data-aos-delay={i * 140}
               >
-                <h4>{card.title}</h4>
+                <div className="reach-card-head">
+                  <span className="reach-card-icon" style={{ color: card.color }}>
+                    {card.icon}
+                  </span>
+                  <h3>{card.title}</h3>
+                </div>
                 <p>{card.desc}</p>
               </div>
             ))}

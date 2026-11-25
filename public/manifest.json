@@ -1,25 +1,31 @@
 {
-  "short_name": "CPS Agent",
-  "name": "Closure Point Agent Portal",
+  "short_name": "ClosurePoint",
+  "name": "Closure Point Solutions",
   "icons": [
     {
-      "src": "/logo.png",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
       "type": "image/png"
     },
     {
-      "src": "/logo.png",
+      "src": "/icon-192.png",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "/logo.png",
+      "src": "/icon-512.png",
       "type": "image/png",
       "sizes": "512x512"
+    },
+    {
+      "src": "/icon-maskable-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "maskable"
     }
   ],
-  "start_url": "/agent-portal",
+  "start_url": "/",
   "display": "standalone",
-  "theme_color": "#28a745",
-  "background_color": "#ffffff"
+  "theme_color": "#1b2e0b",
+  "background_color": "#f1f8e9"
 }
