@@ -281,12 +281,26 @@
   font-size: 0.98rem;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.25s var(--ease), transform 0.2s var(--ease);
+  transition: background-color 0.25s var(--ease), transform 0.14s var(--ease);
 }
 
 .cta-submit-btn:hover:not(:disabled) {
   background: var(--secondary);
   transform: translateY(-1px);
+}
+
+.cta-submit-btn:active:not(:disabled),
+.cta-copy-btn:active {
+  transform: scale(0.97);
+}
+
+.cta-form-card.is-revealed .cta-submit-btn {
+  animation: ctaPulseOnce 0.9s var(--ease) 0.35s 1;
+}
+
+@keyframes ctaPulseOnce {
+  0% { box-shadow: 0 0 0 0 rgba(27, 46, 11, 0.35); }
+  100% { box-shadow: 0 0 0 12px rgba(27, 46, 11, 0); }
 }
 
 .cta-submit-btn:disabled {

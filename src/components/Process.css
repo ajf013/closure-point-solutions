@@ -40,7 +40,8 @@
   display: grid;
   place-items: center;
   font-family: var(--ff-m);
-  font-size: 0.85rem; /* Increased from 0.66rem */
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
   color: var(--primary);
   z-index: 1;
   transition: all 0.3s var(--ease);

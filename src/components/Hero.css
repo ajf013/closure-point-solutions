@@ -147,6 +147,8 @@
   line-height: 1;
   color: #ffffff;
   letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+  min-width: 4ch;
 }
 
 .stat-l {

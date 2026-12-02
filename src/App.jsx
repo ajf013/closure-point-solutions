@@ -6,9 +6,6 @@ import Home from './pages/Home';
 import CookieConsent from './components/CookieConsent';
 import { trackPageView } from './utils/analytics';
 
-import AOS from 'aos';
-import 'aos/dist/aos.css';
-
 const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'));
@@ -22,13 +19,30 @@ function AppContent() {
   const isAgentPortal = location.pathname.startsWith('/agent-portal');
 
   useEffect(() => {
-    AOS.init({
-      duration: 700,
-      easing: 'ease-out-cubic',
-      once: true,
-      offset: 40,
-    });
-  }, []);
+    const nodes = document.querySelectorAll('[data-reveal], [data-aos]');
+    if (!nodes.length) return;
+
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      nodes.forEach((el) => el.classList.add('is-revealed'));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: '0px 0px -32px 0px' }
+    );
+
+    nodes.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, [location.pathname]);
 
   useEffect(() => {
     // Scroll to hash target when navigating to /#section from another route

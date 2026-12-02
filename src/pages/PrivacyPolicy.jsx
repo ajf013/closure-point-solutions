@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react';
 import PageMeta from '../components/PageMeta';
+import Breadcrumbs from '../components/Breadcrumbs';
 import './Legal.css';
 
 const PrivacyPolicy = () => {
@@ -15,6 +16,7 @@ const PrivacyPolicy = () => {
         path="/privacy-policy"
       />
       <div className="container legal-container">
+        <Breadcrumbs items={[{ label: 'Home', path: '/' }, { label: 'Privacy Policy', path: '/privacy-policy' }]} />
         <div className="legal-header">
           <h1 className="legal-title">Privacy Policy</h1>
           <p className="legal-date">Last Updated: November 2026</p>

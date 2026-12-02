@@ -12,6 +12,13 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 const AGENT_PORTAL_KEY = process.env.AGENT_PORTAL_KEY || '';
 const TURNSTILE_SECRET_KEY = process.env.TURNSTILE_SECRET_KEY || '';
 
+const ALLOWED_SERVICES = [
+  'Full-Time Hiring',
+  'Contract Staffing',
+  'RPO Services',
+  'Recruitment Analytics',
+];
+
 const DEFAULT_ORIGINS = [
   'https://closurepointsolutions.com',
   'https://www.closurepointsolutions.com',
@@ -50,6 +57,7 @@ function createRateLimiter({ windowMs, maxRequests }) {
 
 const checkFormRateLimit = createRateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 6 });
 const checkSocketRateLimit = createRateLimiter({ windowMs: 60 * 1000, maxRequests: 25 });
+const checkAgentAuthRateLimit = createRateLimiter({ windowMs: 15 * 60 * 1000, maxRequests: 6 });
 
 const app = express();
 app.set('trust proxy', 1);
@@ -63,6 +71,7 @@ app.use((req, res, next) => {
   }
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains; preload');
   res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('X-Frame-Options', 'SAMEORIGIN');
   next();
 });
 
@@ -188,7 +197,9 @@ app.post('/api/leads', async (req, res) => {
   if (phoneDigits.length < 7 || phoneDigits.length > 15) {
     errors.phone = 'Please enter a valid phone number.';
   }
-  if (!cleanService) errors.service = 'Please select a service.';
+  if (!ALLOWED_SERVICES.includes(cleanService)) {
+    errors.service = 'Please select a valid service.';
+  }
   if (cleanDetails.length < 10) errors.details = 'Please include brief role and location details.';
   if (consent !== true) errors.consent = 'Privacy consent is required.';
 
@@ -222,24 +233,39 @@ app.post('/api/leads', async (req, res) => {
 io.on('connection', (socket) => {
   console.log('Client connected:', socket.id);
   const clientIp = socket.handshake.address || socket.id;
+  socket.data.isAgent = false;
+  socket.data.sessionId = null;
 
   socket.on('join_chat', (data = {}) => {
     const { sessionId, role, agentKey } = data;
-    if (!sessionId) return;
+    if (!sessionId || typeof sessionId !== 'string') return;
 
     if (role === 'agent') {
       const providedKey = agentKey || socket.handshake.auth?.agentKey || '';
-      if (AGENT_PORTAL_KEY && providedKey !== AGENT_PORTAL_KEY) {
-        socket.emit('agent_auth_error', { message: 'Invalid or missing agent portal key.' });
-        return;
+      if (AGENT_PORTAL_KEY) {
+        if (providedKey !== AGENT_PORTAL_KEY) {
+          if (!checkAgentAuthRateLimit(clientIp)) {
+            socket.emit('agent_auth_error', { message: 'Too many failed authentication attempts. Try again later.' });
+            return;
+          }
+          socket.emit('agent_auth_error', { message: 'Invalid or missing agent portal key.' });
+          return;
+        }
       }
+      socket.data.isAgent = true;
       socket.join('agents_room');
       socket.join(sessionId);
       socket.emit('all_sessions', sessions);
       return;
     }
 
+    // Visitor session ownership binding
+    if (socket.data.sessionId && socket.data.sessionId !== sessionId) {
+      return;
+    }
+    socket.data.sessionId = sessionId;
     socket.join(sessionId);
+
     if (role === 'user' && !sessions[sessionId]) {
       sessions[sessionId] = {
         status: 'bot',
@@ -265,6 +291,14 @@ io.on('connection', (socket) => {
     }
 
     const { sessionId, role } = data;
+    if (role === 'agent' && !socket.data.isAgent) {
+      socket.emit('agent_auth_error', { message: 'Unauthorized agent action.' });
+      return;
+    }
+    if (role !== 'agent' && socket.data.sessionId !== sessionId) {
+      return;
+    }
+
     const text = sanitize(data.text, 1000);
     const session = sessions[sessionId];
     if (!session || !text) return;
@@ -287,7 +321,7 @@ io.on('connection', (socket) => {
       }
     }
 
-    const incomingMsg = { sender: role, text, timestamp: new Date() };
+    const incomingMsg = { sender: role === 'agent' ? 'agent' : 'user', text, timestamp: new Date() };
     session.messages.push(incomingMsg);
     io.to(sessionId).emit('receive_message', incomingMsg);
 
@@ -330,6 +364,7 @@ io.on('connection', (socket) => {
 
   socket.on('request_direct_agent', (data = {}) => {
     const { sessionId } = data;
+    if (socket.data.sessionId !== sessionId && !socket.data.isAgent) return;
     if (sessions[sessionId]) {
       sessions[sessionId].status = 'agent';
       sessions[sessionId].step = 'manual_handoff';
@@ -348,6 +383,7 @@ io.on('connection', (socket) => {
   });
 
   socket.on('accept_chat', (data = {}) => {
+    if (!socket.data.isAgent) return;
     const { sessionId, agentName } = data;
     if (sessions[sessionId]) {
       sessions[sessionId].assignedAgent = sanitize(agentName, 60) || socket.id;
@@ -376,6 +412,7 @@ io.on('connection', (socket) => {
 
   socket.on('resolve_chat', (data = {}) => {
     const { sessionId } = data;
+    if (!socket.data.isAgent && socket.data.sessionId !== sessionId) return;
     if (sessions[sessionId]) {
       io.to(sessionId).emit('chat_resolved', {
         message: 'This conversation has been resolved by the agent.',

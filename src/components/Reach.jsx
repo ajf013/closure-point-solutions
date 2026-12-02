@@ -1,6 +1,7 @@
 import React from 'react';
 import { MapPin, Award, Zap } from 'lucide-react';
 import AnimatedNumber from './AnimatedNumber';
+import tier2MapSvg from '../assets/images/tier2-india-hubs.svg';
 import './Reach.css';
 
 const Reach = () => {
@@ -29,7 +30,7 @@ const Reach = () => {
     <section id="reach" className="reach-section section">
       <div className="container">
         <div className="reach-inner">
-          <div className="reach-content" data-aos="fade-right">
+          <div className="reach-content" data-reveal="heading">
             <div className="stag">Our Reach</div>
             <h2 className="dsp">Looking to expand to <em>Tier 2 Cities?</em></h2>
             <p className="reach-sub">
@@ -60,24 +61,36 @@ const Reach = () => {
             </div>
           </div>
 
-          <div className="reach-cards">
-            {cards.map((card, i) => (
-              <div
-                key={card.title}
-                className="reach-card"
-                style={{ borderLeftColor: card.color }}
-                data-aos="fade-left"
-                data-aos-delay={i * 140}
-              >
-                <div className="reach-card-head">
-                  <span className="reach-card-icon" style={{ color: card.color }}>
-                    {card.icon}
-                  </span>
-                  <h3>{card.title}</h3>
+          <div className="reach-visual-col" data-reveal="stagger">
+            <div className="reach-map-frame">
+              <img
+                src={tier2MapSvg}
+                alt="Map highlighting Closure Point Solutions hiring corridors across 30+ Tier 2 cities in India"
+                width="640"
+                height="420"
+                loading="lazy"
+                decoding="async"
+                className="reach-map-img"
+              />
+            </div>
+
+            <div className="reach-cards">
+              {cards.map((card) => (
+                <div
+                  key={card.title}
+                  className="reach-card"
+                  style={{ borderLeftColor: card.color }}
+                >
+                  <div className="reach-card-head">
+                    <span className="reach-card-icon" style={{ color: card.color }}>
+                      {card.icon}
+                    </span>
+                    <h3>{card.title}</h3>
+                  </div>
+                  <p>{card.desc}</p>
                 </div>
-                <p>{card.desc}</p>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
         </div>
       </div>

@@ -1,23 +1,25 @@
 import React from 'react';
 import CountUp from 'react-countup';
 
-const AnimatedNumber = ({ end, suffix = "", prefix = "", decimals = 0, duration = 2 }) => {
+const AnimatedNumber = ({ end, suffix = '', prefix = '', decimals = 0, duration = 1.6 }) => {
   if (end === undefined || end === null) return <span>0</span>;
-  
+
+  const prefersReducedMotion =
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   return (
     <CountUp
-      start={0}
+      start={prefersReducedMotion ? end : 0}
       end={end}
-      duration={duration}
+      duration={prefersReducedMotion ? 0 : duration}
       decimals={decimals}
       prefix={prefix}
       suffix={suffix}
-      enableScrollSpy={true}
-      scrollSpyOnce={false}
+      enableScrollSpy={!prefersReducedMotion}
+      scrollSpyOnce={true}
     >
-      {({ countUpRef }) => (
-        <span ref={countUpRef} />
-      )}
+      {({ countUpRef }) => <span ref={countUpRef} />}
     </CountUp>
   );
 };

@@ -108,6 +108,10 @@
   box-shadow: 0 6px 20px rgba(27, 46, 11, 0.3);
 }
 
+.nav-cta:active {
+  transform: scale(0.97);
+}
+
 /* Hamburger */
 .hamburger {
   display: none;
@@ -152,14 +156,15 @@
   gap: 1.75rem;
   opacity: 0;
   pointer-events: none;
-  transform: translateY(-100%);
-  transition: transform 0.45s var(--ease), opacity 0.35s var(--ease);
+  transform: translateX(100%);
+  transition: transform 0.18s ease-in, opacity 0.18s ease-in;
 }
 
 .mobile-menu.open {
-  transform: translateY(0);
+  transform: translateX(0);
   opacity: 1;
   pointer-events: auto;
+  transition: transform 0.36s var(--ease), opacity 0.28s var(--ease);
 }
 
 .mob-link {
