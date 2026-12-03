@@ -147,7 +147,28 @@ const CTA = () => {
 
     setStatus('submitting');
     try {
-      const response = await fetch(`${BACKEND_URL}/api/leads`, {
+      const encodeNetlifyForm = (fields) =>
+        new URLSearchParams(
+          Object.entries(fields).map(([k, v]) => [k, String(v ?? '')])
+        ).toString();
+
+      const netlifyPromise = fetch('/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: encodeNetlifyForm({
+          'form-name': 'hiring-inquiry',
+          website: form.website,
+          name: form.name.trim(),
+          email: form.email.trim(),
+          phone: form.phone.trim(),
+          service: form.service,
+          company: form.company.trim(),
+          details: form.details.trim(),
+          consent: form.consent ? 'Yes' : 'No',
+        }),
+      });
+
+      const backendPromise = fetch(`${BACKEND_URL}/api/leads`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
@@ -157,12 +178,25 @@ const CTA = () => {
         }),
       });
 
-      const data = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        if (data.errors) {
-          setErrors(data.errors);
+      const [netlifyResult, backendResult] = await Promise.allSettled([
+        netlifyPromise,
+        backendPromise,
+      ]);
+
+      const netlifyOk =
+        netlifyResult.status === 'fulfilled' && netlifyResult.value.ok;
+      const backendOk =
+        backendResult.status === 'fulfilled' && backendResult.value.ok;
+
+      if (!netlifyOk && !backendOk) {
+        let errMsg =
+          'Unable to submit your inquiry right now. Please try again or email us.';
+        if (backendResult.status === 'fulfilled') {
+          const data = await backendResult.value.json().catch(() => ({}));
+          if (data.errors) setErrors(data.errors);
+          if (data.error) errMsg = data.error;
         }
-        throw new Error(data.error || 'Unable to submit your inquiry right now. Please try again or email us.');
+        throw new Error(errMsg);
       }
 
       setStatus('success');
@@ -263,7 +297,16 @@ const CTA = () => {
                 </button>
               </div>
             ) : (
-              <form className="cta-form" onSubmit={handleSubmit} noValidate>
+              <form
+                name="hiring-inquiry"
+                method="POST"
+                data-netlify="true"
+                netlify-honeypot="website"
+                className="cta-form"
+                onSubmit={handleSubmit}
+                noValidate
+              >
+                <input type="hidden" name="form-name" value="hiring-inquiry" />
                 <h3 className="cta-form-title">Hiring Inquiry</h3>
 
                 {/* Honeypot anti-spam trap */}
