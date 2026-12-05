@@ -71,6 +71,7 @@ const Footer = () => {
             <Link to="/terms-of-service" viewTransition>Terms &amp; Conditions</Link>
             <Link to="/cookie-policy" viewTransition>Cookie Policy</Link>
             <Link to="/disclaimer" viewTransition>Disclaimer</Link>
+            <a href="https://twelve.tools" target="_blank" rel="noopener">Twelve Tools</a>
             <button type="button" className="ft-cookie-btn" onClick={openCookieSettings}>
               Cookie Settings
             </button>

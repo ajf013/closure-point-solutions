@@ -17,6 +17,7 @@ chatbot-backend/.env
 chatbot-backend/leads.json
 chatbot-backend/node_modules
 .netlify
+.playwright-mcp
 
 # Editor directories and files
 .vscode/*
