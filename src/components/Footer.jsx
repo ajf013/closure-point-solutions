@@ -49,6 +49,15 @@ const Footer = () => {
               <li><Link to="/#cta">Request a 48h Shortlist</Link></li>
               <li><a href="mailto:info@closurepointsolutions.com">info@closurepointsolutions.com</a></li>
               <li><a href="tel:+919113811578">+91 9113811578</a></li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/company/closure-point-solutions/home/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  LinkedIn
+                </a>
+              </li>
             </ul>
           </div>
         </div>

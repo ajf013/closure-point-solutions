@@ -12,8 +12,9 @@ const LeadershipBio = () => {
   const personSchema = {
     '@context': 'https://schema.org',
     '@type': 'Person',
-    name: 'Closure Point Practice Leadership',
-    jobTitle: 'Specialist Recruitment Practice Lead',
+    name: 'Richard Robbin',
+    jobTitle: 'Founder, Closure Point Solutions',
+    sameAs: ['https://www.linkedin.com/company/closure-point-solutions/home/'],
     worksFor: {
       '@type': 'Organization',
       name: 'Closure Point Solutions',
@@ -46,7 +47,7 @@ const LeadershipBio = () => {
               />
               <img
                 src={founderJpg}
-                alt="Practice leadership at Closure Point Solutions"
+                alt="Portrait of Richard Robbin, Founder of Closure Point Solutions"
                 width="640"
                 height="640"
                 loading="lazy"
@@ -58,13 +59,13 @@ const LeadershipBio = () => {
           <div className="leadership-body">
             <div className="leadership-badge">
               <ShieldCheck size={15} aria-hidden="true" />
-              <span>Domain-Led Practice</span>
+              <span>Founded 2026 · Domain-Led Practice</span>
             </div>
             <h2 className="leadership-title">
-              Accountable Leadership Behind Every <em>Mandate</em>
+              Richard Robbin, <em>Founder</em>
             </h2>
             <p className="leadership-copy">
-              Closure Point Solutions was built by specialist recruiters and operations advisors who saw generalist agencies miss the nuances of logistics corridors, D2C unit economics, and real estate sales cycles. Every mandate is led by a domain practice lead—combining AI screening speed with human judgment from intake through 90-day onboarding.
+              Founded in 2026 by Richard Robbin, Closure Point Solutions was built for hiring leaders who need specialist recruiters rather than generalist CV forwarders. Every mandate across Supply Chain, E-Commerce, and Real Estate combines AI screening speed with hands-on domain judgment through 90-day onboarding.
             </p>
             <div className="leadership-meta">
               <span>Supply Chain &amp; 3PL</span>
@@ -72,6 +73,14 @@ const LeadershipBio = () => {
               <span>E-Commerce &amp; D2C</span>
               <span>·</span>
               <span>Real Estate &amp; PropTech</span>
+              <span>·</span>
+              <a
+                href="https://www.linkedin.com/company/closure-point-solutions/home/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                LinkedIn
+              </a>
             </div>
           </div>
         </div>

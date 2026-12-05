@@ -18,6 +18,12 @@ const ORG_SCHEMA = {
   '@context': 'https://schema.org',
   '@type': 'EmploymentAgency',
   name: 'Closure Point Solutions',
+  foundingDate: '2026',
+  founder: {
+    '@type': 'Person',
+    name: 'Richard Robbin',
+  },
+  sameAs: ['https://www.linkedin.com/company/closure-point-solutions/home/'],
   url: 'https://closurepointsolutions.com',
   logo: 'https://closurepointsolutions.com/logo-mark.webp',
   image: 'https://closurepointsolutions.com/og-image.png',
