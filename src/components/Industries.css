@@ -169,6 +169,23 @@
   padding-left: 1.4rem;
 }
 
+.ind-guide-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 1.15rem;
+  font-family: var(--ff-m);
+  font-size: 0.8rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-on-dark);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ind-guide-link:hover {
+  color: #ffffff;
+}
+
 .ind-media {
   width: 100%;
 }

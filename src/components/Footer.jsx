@@ -34,12 +34,12 @@ const Footer = () => {
           </div>
 
           <div className="ft-col">
-            <h2 className="ft-col-title">Company</h2>
+            <h2 className="ft-col-title">Hiring Guides</h2>
             <ul>
-              <li><Link to="/#industries">Industries</Link></li>
-              <li><Link to="/#process">Our Process</Link></li>
-              <li><Link to="/#why">Why CPS</Link></li>
-              <li><Link to="/#impact">Our Impact</Link></li>
+              <li><Link to="/supply-chain-recruitment" viewTransition>Supply Chain Hiring</Link></li>
+              <li><Link to="/ecommerce-recruitment" viewTransition>E-Commerce Hiring</Link></li>
+              <li><Link to="/real-estate-recruitment" viewTransition>Real Estate Hiring</Link></li>
+              <li><Link to="/tier-2-hiring-india" viewTransition>Tier 2 City Hiring</Link></li>
             </ul>
           </div>
 

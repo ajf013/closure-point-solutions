@@ -4,9 +4,18 @@ import CountUp from 'react-countup';
 const AnimatedNumber = ({ end, suffix = '', prefix = '', decimals = 0, duration = 1.6 }) => {
   if (end === undefined || end === null) return <span>0</span>;
 
-  const prefersReducedMotion =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // Render final value directly during SSR pre-rendering for SEO & zero-flash FCP
+  if (typeof window === 'undefined') {
+    return (
+      <span>
+        {prefix}
+        {end}
+        {suffix}
+      </span>
+    );
+  }
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   return (
     <CountUp

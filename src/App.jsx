@@ -10,6 +10,7 @@ const PrivacyPolicy = lazy(() => import('./pages/PrivacyPolicy'));
 const TermsOfService = lazy(() => import('./pages/TermsOfService'));
 const CookiePolicy = lazy(() => import('./pages/CookiePolicy'));
 const Disclaimer = lazy(() => import('./pages/Disclaimer'));
+const GuidePage = lazy(() => import('./pages/GuidePage'));
 const AgentPortal = lazy(() => import('./pages/AgentPortal'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 const ChatWidget = lazy(() => import('./components/ChatWidget'));
@@ -83,6 +84,10 @@ function AppContent() {
         <Suspense fallback={<div className="route-loading" style={{ minHeight: '60dvh' }} aria-live="polite" />}>
           <Routes>
             <Route path="/" element={<Home />} />
+            <Route path="/supply-chain-recruitment" element={<GuidePage slug="supply-chain-recruitment" />} />
+            <Route path="/ecommerce-recruitment" element={<GuidePage slug="ecommerce-recruitment" />} />
+            <Route path="/real-estate-recruitment" element={<GuidePage slug="real-estate-recruitment" />} />
+            <Route path="/tier-2-hiring-india" element={<GuidePage slug="tier-2-hiring-india" />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />
             <Route path="/cookie-policy" element={<CookiePolicy />} />

@@ -9,6 +9,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 const SITEMAP_ROUTES = [
   { path: '/', changefreq: 'monthly', priority: '1.0' },
+  { path: '/supply-chain-recruitment', changefreq: 'monthly', priority: '0.9' },
+  { path: '/ecommerce-recruitment', changefreq: 'monthly', priority: '0.9' },
+  { path: '/real-estate-recruitment', changefreq: 'monthly', priority: '0.9' },
+  { path: '/tier-2-hiring-india', changefreq: 'monthly', priority: '0.9' },
   { path: '/privacy-policy', changefreq: 'yearly', priority: '0.5' },
   { path: '/terms-of-service', changefreq: 'yearly', priority: '0.5' },
   { path: '/cookie-policy', changefreq: 'yearly', priority: '0.5' },
@@ -48,6 +52,7 @@ export default defineConfig({
         'apple-touch-icon.png',
         'og-image.png',
         'logo-mark.webp',
+        'llms.txt',
         'robots.txt',
         'sitemap.xml',
       ],

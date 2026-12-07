@@ -1,5 +1,6 @@
 import React from 'react';
-import { MapPin, Award, Zap } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { MapPin, Award, Zap, ArrowRight } from 'lucide-react';
 import AnimatedNumber from './AnimatedNumber';
 import tier2MapSvg from '../assets/images/tier2-india-hubs.svg';
 import './Reach.css';
@@ -58,6 +59,11 @@ const Reach = () => {
                 </div>
                 <div className="r-l">Quality Parity</div>
               </div>
+            </div>
+            <div style={{ marginTop: '1.75rem' }}>
+              <Link to="/tier-2-hiring-india" viewTransition className="btn-p">
+                Explore Tier 2 Hiring Playbook <ArrowRight size={16} aria-hidden="true" />
+              </Link>
             </div>
           </div>
 

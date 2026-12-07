@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Plus } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Plus, ArrowRight } from 'lucide-react';
 import { trackEvent } from '../utils/analytics';
 
 import scmAvif800 from '../assets/images/industry-supply-chain-800.avif';
@@ -29,6 +30,7 @@ const Industries = () => {
     {
       id: 'supply-chain',
       name: 'Supply Chain & Logistics',
+      guidePath: '/supply-chain-recruitment',
       roles: ['Procurement Managers', 'Logistics Coordinators', 'Warehouse Ops Leaders', 'SCM Analysts', '3PL & 4PL Specialists'],
       quote: 'Supply chains move at the speed of talent. We build pipelines in the roles that keep operations running before you even need them.',
       image: {
@@ -41,6 +43,7 @@ const Industries = () => {
     {
       id: 'ecommerce',
       name: 'E-Commerce & Retail Tech',
+      guidePath: '/ecommerce-recruitment',
       roles: ['Category Managers', 'Growth & Performance Marketers', 'Marketplace Ops', 'D2C Brand Leads', 'Tech Product Managers'],
       quote: 'E-commerce evolves overnight. We stay ahead of the talent curve so our clients always have the people who drive growth.',
       image: {
@@ -53,6 +56,7 @@ const Industries = () => {
     {
       id: 'real-estate',
       name: 'Real Estate & PropTech',
+      guidePath: '/real-estate-recruitment',
       roles: ['Sales & CRM Leaders', 'Project Management', 'PropTech Product Leads', 'Asset & Facility Managers', 'Real Estate Analysts'],
       quote: 'Property deals are built on trust and relationships, and so is great hiring. We bring both to every mandate we take on.',
       image: {
@@ -122,6 +126,9 @@ const Industries = () => {
                   </div>
                   <div className="ind-quote">
                     <blockquote>{ind.quote}</blockquote>
+                    <Link to={ind.guidePath} viewTransition className="ind-guide-link">
+                      View {ind.name} Hiring Guide <ArrowRight size={14} aria-hidden="true" />
+                    </Link>
                   </div>
                   <div className="ind-media">
                     <picture>
