@@ -35,7 +35,7 @@ async function run() {
       const hoistedHead = rendered.slice(0, appIndex);
       bodyHtml = rendered.slice(appIndex);
       html = html.replace(
-        /\s*<!-- Default SEO Meta Tags[\s\S]*?(?=\s*<\/head>)/,
+        /\s*<!-- Default SEO Meta Tags[\s\S]*?<meta\s+name="twitter:image:alt"[^>]*\/>/,
         `\n  ${hoistedHead}`
       );
     }
