@@ -3,6 +3,54 @@
   publish = "dist"
 
 [[redirects]]
+  from = "/supply-chain-recruitment/"
+  to = "/supply-chain-recruitment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/ecommerce-recruitment/"
+  to = "/ecommerce-recruitment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/real-estate-recruitment/"
+  to = "/real-estate-recruitment"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/tier-2-hiring-india/"
+  to = "/tier-2-hiring-india"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/privacy-policy/"
+  to = "/privacy-policy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/terms-of-service/"
+  to = "/terms-of-service"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/cookie-policy/"
+  to = "/cookie-policy"
+  status = 301
+  force = true
+
+[[redirects]]
+  from = "/disclaimer/"
+  to = "/disclaimer"
+  status = 301
+  force = true
+
+[[redirects]]
   from = "/*"
   to = "/index.html"
   status = 200

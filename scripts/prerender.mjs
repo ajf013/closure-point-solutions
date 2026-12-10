@@ -25,13 +25,27 @@ async function run() {
 
   for (const route of ROUTES) {
     const rendered = render(route);
-    // Extract hoisted React 19 <title>, <meta>, <link>, and <script type="application/ld+json"> if emitted inside body
-    const html = template.replace('<div id="root"></div>', `<div id="root">${rendered}</div>`);
+    const appMarker = '<div class="app">';
+    const appIndex = rendered.indexOf(appMarker);
+
+    let html = template;
+    let bodyHtml = rendered;
+
+    if (appIndex !== -1) {
+      const hoistedHead = rendered.slice(0, appIndex);
+      bodyHtml = rendered.slice(appIndex);
+      html = html.replace(
+        /\s*<!-- Default SEO Meta Tags[\s\S]*?(?=\s*<\/head>)/,
+        `\n  ${hoistedHead}`
+      );
+    }
+
+    html = html.replace('<div id="root"></div>', `<div id="root">${bodyHtml}</div>`);
 
     const targetPath =
       route === '/'
         ? path.join(distDir, 'index.html')
-        : path.join(distDir, route.slice(1), 'index.html');
+        : path.join(distDir, `${route.slice(1)}.html`);
 
     fs.mkdirSync(path.dirname(targetPath), { recursive: true });
     fs.writeFileSync(targetPath, html, 'utf8');
