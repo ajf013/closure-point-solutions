@@ -12,6 +12,7 @@ const SITEMAP_ROUTES = [
   { path: '/supply-chain-recruitment', changefreq: 'monthly', priority: '0.9' },
   { path: '/ecommerce-recruitment', changefreq: 'monthly', priority: '0.9' },
   { path: '/real-estate-recruitment', changefreq: 'monthly', priority: '0.9' },
+  { path: '/bfsi-recruitment', changefreq: 'monthly', priority: '0.9' },
   { path: '/tier-2-hiring-india', changefreq: 'monthly', priority: '0.9' },
   { path: '/privacy-policy', changefreq: 'yearly', priority: '0.5' },
   { path: '/terms-of-service', changefreq: 'yearly', priority: '0.5' },
@@ -60,7 +61,7 @@ export default defineConfig({
         name: 'Closure Point Solutions',
         short_name: 'ClosurePoint',
         description:
-          'Specialist recruitment, contract staffing, and RPO services for Supply Chain, E-Commerce, and Real Estate.',
+          'Specialist recruitment, contract staffing, and RPO services for Supply Chain, E-Commerce, Real Estate, and BFSI.',
         theme_color: '#1b2e0b',
         background_color: '#f1f8e9',
         display: 'standalone',
