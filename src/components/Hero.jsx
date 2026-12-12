@@ -86,7 +86,7 @@ const Hero = () => {
               </div>
               <div className="stat-box">
                 <div className="stat-n">
-                  <AnimatedNumber end={3} />
+                  <AnimatedNumber end={4} />
                 </div>
                 <div className="stat-l">Core Niche Sectors</div>
               </div>

@@ -19,7 +19,7 @@ const Footer = () => {
               <span>Closure Point Solutions</span>
             </Link>
             <p className="ft-desc">
-              Specialist talent solutions for Supply Chain, E-Commerce, and Real Estate across India.
+              Specialist talent solutions for Supply Chain, E-Commerce, Real Estate, and BFSI across India.
             </p>
           </div>
 
@@ -39,6 +39,7 @@ const Footer = () => {
               <li><Link to="/supply-chain-recruitment" viewTransition>Supply Chain Hiring</Link></li>
               <li><Link to="/ecommerce-recruitment" viewTransition>E-Commerce Hiring</Link></li>
               <li><Link to="/real-estate-recruitment" viewTransition>Real Estate Hiring</Link></li>
+              <li><Link to="/bfsi-recruitment" viewTransition>BFSI Hiring</Link></li>
               <li><Link to="/tier-2-hiring-india" viewTransition>Tier 2 City Hiring</Link></li>
             </ul>
           </div>

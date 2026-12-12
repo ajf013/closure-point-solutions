@@ -48,10 +48,22 @@
   font-family: var(--ff-d);
   font-size: clamp(1.65rem, 2.8vw, 2.35rem);
   color: var(--primary);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.35rem;
 }
 
 .leadership-title em {
+  font-style: italic;
+  color: var(--secondary);
+}
+
+.leadership-co-title {
+  font-family: var(--ff-d);
+  font-size: clamp(1.2rem, 2vw, 1.55rem);
+  color: var(--primary);
+  margin-bottom: 0.9rem;
+}
+
+.leadership-co-title em {
   font-style: italic;
   color: var(--secondary);
 }

@@ -6,7 +6,7 @@ const Impact = () => {
   const stats = [
     { v: 500, s: '+', l: 'Successful Placements', color: 'var(--primary)' },
     { v: 48, s: 'h', l: 'Avg Shortlist Delivery', color: 'var(--secondary)' },
-    { v: 3, s: '', l: 'Niche Industries', color: 'var(--accent)' },
+    { v: 4, s: '', l: 'Niche Industries', color: 'var(--accent)' },
     { v: 92, s: '%', l: 'Offer-to-Joining Ratio', color: 'var(--primary)' },
     { v: 85, s: '%', l: 'Client Retention YoY', color: 'var(--secondary)' },
     { v: 2, s: '×', l: 'Faster Than Industry', color: 'var(--accent)' }

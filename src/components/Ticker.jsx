@@ -11,6 +11,7 @@ const Ticker = () => {
     "Supply Chain",
     "E-Commerce",
     "Real Estate",
+    "BFSI",
     "Tier 2 Cities",
     "HR Technology"
   ];

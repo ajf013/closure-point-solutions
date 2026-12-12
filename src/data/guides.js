@@ -32,11 +32,7 @@ export const GUIDE_PAGES = {
       },
       {
         q: 'Do you hire for non-metro fulfillment centers and industrial corridors?',
-        a: 'Yes. We actively recruit in 30+ Tier 2 cities including Pune, Jaipur, Indore, Surat, Nagpur, Coimbatore, Chandigarh, Lucknow, Vizag, and Kochi.',
-      },
-      {
-        q: 'Can you manage statutory compliance for seasonal warehouse staff?',
-        a: 'Yes. Through our Contract Staffing model, Closure Point Solutions handles onboarding, payroll, PF/ESIC statutory compliance, and workforce scaling.',
+        a: 'Yes. We actively recruit in Mumbai and 30+ Tier 2 cities including Pune, Jaipur, Indore, Surat, Nagpur, Coimbatore, Chandigarh, Lucknow, Vizag, and Kochi.',
       },
     ],
   },
@@ -119,6 +115,47 @@ export const GUIDE_PAGES = {
       {
         q: 'How do you verify track records for senior Sales and CRM roles?',
         a: 'Our sector recruiters conduct structured competency interviews covering ticket-size experience, channel partner networks, and RERA/compliance familiarity.',
+      },
+    ],
+  },
+  'bfsi-recruitment': {
+    path: '/bfsi-recruitment',
+    metaTitle: 'BFSI — Banking & Financial Services Recruitment India | Closure Point Solutions',
+    metaDescription:
+      'Hire Relationship Managers, Credit & Risk Analysts, Wealth Advisors, Branch Heads, and FinTech Product Leads across Mumbai and 30+ cities in 48 hours.',
+    eyebrow: 'Sector Practice · BFSI (Banking & Financial Services)',
+    title: 'BFSI — Banking & Financial Services Recruitment in India',
+    tldr:
+      'Closure Point Solutions partners with banks, NBFCs, wealth management firms, insurers, and FinTech platforms to hire Relationship Managers, Credit & Risk Underwriters, Branch Leaders, and FinTech Product talent within 48 hours across Mumbai, metros, and 30+ Tier 2 growth hubs.',
+    lastUpdated: 'December 2026',
+    roles: [
+      'Corporate & Retail Banking Relationship Managers',
+      'Credit Underwriting & Risk Management Leads',
+      'Wealth Management & Private Banking Advisors',
+      'Branch Operations & Regional Sales Heads',
+      'NBFC Lending, Collections & Portfolio Leaders',
+      'FinTech Product, Compliance & Analytics Specialists',
+    ],
+    comparisonTitle: 'BFSI Hiring Coverage Across Functions',
+    comparisonHeaders: ['Function', 'Typical Roles', 'Shortlist SLA', 'Geographic Reach'],
+    comparisonRows: [
+      ['Retail & Corporate Banking', 'Branch Head, RM, Corporate Banker', '48 hours', 'Mumbai, Metros & Tier 2 hubs'],
+      ['Credit, Risk & Underwriting', 'Credit Analyst, Risk Lead, Fraud Ops', '48 hours', 'Pan-India financial corridors'],
+      ['Wealth & Insurance', 'Wealth Advisor, Bancassurance Lead', '48 hours', '30+ Tier 2 cities + metros'],
+      ['FinTech & Digital Banking', 'Product Manager, Risk Data Scientist', '48 hours', 'Mumbai, Bengaluru & hybrid hubs'],
+    ],
+    faqs: [
+      {
+        q: 'Which BFSI sub-sectors does Closure Point Solutions recruit for?',
+        a: 'We recruit across Private & Corporate Banking, NBFCs, Wealth Management, Insurance, and FinTech—covering both revenue-generating relationship roles and specialized credit, risk, and digital product functions.',
+      },
+      {
+        q: 'Do you cover Mumbai as well as Tier 2 financial markets?',
+        a: 'Yes. Alongside strong coverage in Mumbai and major financial metros, we maintain active candidate pipelines across 30+ Tier 2 cities including Pune, Jaipur, Surat, Indore, Chandigarh, Coimbatore, and Nagpur.',
+      },
+      {
+        q: 'How do you screen BFSI candidates for domain and regulatory readiness?',
+        a: 'Every candidate is evaluated against role-specific KPIs—AUM/book size, credit underwriting rigor, product mix, and domain certifications—using AI-assisted scoring plus specialist recruiter interviews.',
       },
     ],
   },

@@ -87,6 +87,7 @@ function AppContent() {
             <Route path="/supply-chain-recruitment" element={<GuidePage slug="supply-chain-recruitment" />} />
             <Route path="/ecommerce-recruitment" element={<GuidePage slug="ecommerce-recruitment" />} />
             <Route path="/real-estate-recruitment" element={<GuidePage slug="real-estate-recruitment" />} />
+            <Route path="/bfsi-recruitment" element={<GuidePage slug="bfsi-recruitment" />} />
             <Route path="/tier-2-hiring-india" element={<GuidePage slug="tier-2-hiring-india" />} />
             <Route path="/privacy-policy" element={<PrivacyPolicy />} />
             <Route path="/terms-of-service" element={<TermsOfService />} />

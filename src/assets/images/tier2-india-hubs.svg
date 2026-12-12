@@ -13,16 +13,17 @@
   <!-- Logistics & Talent Corridors -->
   <g stroke="#558b2f" stroke-width="2" stroke-dasharray="5 5" fill="none">
     <path d="M185 110 L265 170 L325 225 L430 165"/>
-    <path d="M265 170 L175 245 L255 315 L365 290"/>
-    <path d="M175 245 L230 355 L320 340"/>
+    <path d="M265 170 L175 245 L155 292 L255 315 L365 290"/>
+    <path d="M155 292 L230 355 L320 340"/>
   </g>
-  <!-- Tier 2 Hub Nodes -->
+  <!-- Tier 2 Hub & Metro Nodes -->
   <g fill="#a8d481">
     <circle cx="185" cy="110" r="6"/>
     <circle cx="265" cy="170" r="7"/>
     <circle cx="325" cy="225" r="7"/>
     <circle cx="430" cy="165" r="6"/>
     <circle cx="175" cy="245" r="7"/>
+    <circle cx="155" cy="292" r="7"/>
     <circle cx="255" cy="315" r="6"/>
     <circle cx="365" cy="290" r="6"/>
     <circle cx="230" cy="355" r="6"/>
@@ -35,6 +36,7 @@
     <text x="337" y="221">Indore</text>
     <text x="442" y="161">Lucknow</text>
     <text x="187" y="241">Surat</text>
+    <text x="100" y="296">Mumbai</text>
     <text x="267" y="311">Nagpur</text>
     <text x="377" y="286">Vizag</text>
     <text x="242" y="361">Coimbatore</text>

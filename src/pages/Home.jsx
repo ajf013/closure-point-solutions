@@ -19,10 +19,16 @@ const ORG_SCHEMA = {
   '@type': 'EmploymentAgency',
   name: 'Closure Point Solutions',
   foundingDate: '2026',
-  founder: {
-    '@type': 'Person',
-    name: 'Richard Robbin',
-  },
+  founder: [
+    {
+      '@type': 'Person',
+      name: 'Richard Robbin',
+    },
+    {
+      '@type': 'Person',
+      name: 'Sivaramakrishnan',
+    },
+  ],
   sameAs: ['https://www.linkedin.com/company/closure-point-solutions/home/'],
   url: 'https://closurepointsolutions.com',
   logo: 'https://closurepointsolutions.com/logo-mark.webp',
@@ -34,7 +40,7 @@ const ORG_SCHEMA = {
     name: 'India',
   },
   description:
-    'Specialist recruitment, contract staffing, and RPO services for Supply Chain, E-Commerce, and Real Estate across India.',
+    'Specialist recruitment, contract staffing, and RPO services for Supply Chain, E-Commerce, Real Estate, and BFSI across India.',
 };
 
 const Home = () => {
@@ -42,7 +48,7 @@ const Home = () => {
     <main>
       <PageMeta
         title="Closure Point Solutions | Specialist Recruitment & Staffing"
-        description="48-hour shortlist delivery for Supply Chain, E-Commerce, and Real Estate. Full-Time Hiring, Contract Staffing, and RPO across 30+ Tier 2 cities in India."
+        description="48-hour shortlist delivery for Supply Chain, E-Commerce, Real Estate, and BFSI. Full-Time Hiring, Contract Staffing, and RPO across Mumbai and 30+ Tier 2 cities in India."
         path="/"
       />
       <StructuredData data={ORG_SCHEMA} />

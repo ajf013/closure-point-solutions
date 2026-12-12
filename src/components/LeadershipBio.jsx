@@ -9,24 +9,46 @@ import founderJpg from '../assets/images/founder-portrait.jpg';
 import './LeadershipBio.css';
 
 const LeadershipBio = () => {
-  const personSchema = {
-    '@context': 'https://schema.org',
-    '@type': 'Person',
-    name: 'Richard Robbin',
-    jobTitle: 'Founder, Closure Point Solutions',
-    sameAs: ['https://www.linkedin.com/company/closure-point-solutions/home/'],
-    worksFor: {
-      '@type': 'Organization',
-      name: 'Closure Point Solutions',
-      url: 'https://closurepointsolutions.com',
+  const personSchema = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Richard Robbin',
+      jobTitle: 'Founder & Managing Partner, Closure Point Solutions',
+      sameAs: ['https://www.linkedin.com/company/closure-point-solutions/home/'],
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Closure Point Solutions',
+        url: 'https://closurepointsolutions.com',
+      },
+      knowsAbout: [
+        'Supply Chain Recruitment',
+        'E-Commerce Talent Acquisition',
+        'Real Estate & PropTech Staffing',
+        'BFSI Recruitment',
+        'Tier 2 City Hiring India',
+      ],
     },
-    knowsAbout: [
-      'Supply Chain Recruitment',
-      'E-Commerce Talent Acquisition',
-      'Real Estate & PropTech Staffing',
-      'Tier 2 City Hiring India',
-    ],
-  };
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Person',
+      name: 'Sivaramakrishnan',
+      jobTitle: 'Co-Founder & Managing Partner, Closure Point Solutions',
+      sameAs: ['https://www.linkedin.com/company/closure-point-solutions/home/'],
+      worksFor: {
+        '@type': 'Organization',
+        name: 'Closure Point Solutions',
+        url: 'https://closurepointsolutions.com',
+      },
+      knowsAbout: [
+        'Supply Chain Recruitment',
+        'E-Commerce Talent Acquisition',
+        'Real Estate & PropTech Staffing',
+        'BFSI Recruitment',
+        'Tier 2 City Hiring India',
+      ],
+    },
+  ];
 
   return (
     <section id="leadership" className="leadership-section section">
@@ -47,7 +69,7 @@ const LeadershipBio = () => {
               />
               <img
                 src={founderJpg}
-                alt="Portrait of Richard Robbin, Founder of Closure Point Solutions"
+                alt="Portrait of Richard Robbin, Founder & Managing Partner of Closure Point Solutions"
                 width="640"
                 height="640"
                 loading="lazy"
@@ -62,10 +84,13 @@ const LeadershipBio = () => {
               <span>Founded 2026 · Domain-Led Practice</span>
             </div>
             <h2 className="leadership-title">
-              Richard Robbin, <em>Founder</em>
+              Richard Robbin, <em>Founder &amp; Managing Partner</em>
             </h2>
+            <p className="leadership-co-title">
+              Sivaramakrishnan, <em>Co-Founder &amp; Managing Partner</em>
+            </p>
             <p className="leadership-copy">
-              Founded in 2026 by Richard Robbin, Closure Point Solutions was built for hiring leaders who need specialist recruiters rather than generalist CV forwarders. Every mandate across Supply Chain, E-Commerce, and Real Estate combines AI screening speed with hands-on domain judgment through 90-day onboarding.
+              Founded in 2026 by Richard Robbin and Sivaramakrishnan, Closure Point Solutions was built for hiring leaders who need specialist recruiters rather than generalist CV forwarders. Every mandate across Supply Chain, E-Commerce, Real Estate, and BFSI combines AI screening speed with hands-on domain judgment through 90-day onboarding.
             </p>
             <div className="leadership-meta">
               <span>Supply Chain &amp; 3PL</span>
@@ -73,6 +98,8 @@ const LeadershipBio = () => {
               <span>E-Commerce &amp; D2C</span>
               <span>·</span>
               <span>Real Estate &amp; PropTech</span>
+              <span>·</span>
+              <span>BFSI</span>
               <span>·</span>
               <a
                 href="https://www.linkedin.com/company/closure-point-solutions/home/"

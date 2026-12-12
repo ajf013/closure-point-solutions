@@ -12,6 +12,7 @@ const ROUTES = [
   '/supply-chain-recruitment',
   '/ecommerce-recruitment',
   '/real-estate-recruitment',
+  '/bfsi-recruitment',
   '/tier-2-hiring-india',
   '/privacy-policy',
   '/terms-of-service',

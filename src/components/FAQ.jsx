@@ -6,11 +6,11 @@ import './FAQ.css';
 const FAQ_ITEMS = [
   {
     q: 'How fast can Closure Point Solutions deliver an initial candidate shortlist?',
-    a: 'For most mandates across Supply Chain, E-Commerce, and Real Estate, we deliver a calibrated shortlist of screened candidates within 48 hours of mandate intake.',
+    a: 'For most mandates across Supply Chain, E-Commerce, Real Estate, and BFSI, we deliver a calibrated shortlist of screened candidates within 48 hours of mandate intake.',
   },
   {
     q: 'Which geographies and Tier 2 cities do you cover?',
-    a: 'We recruit across metro hubs and 30+ Tier 2 cities in India—including Pune, Jaipur, Indore, Surat, Nagpur, Chandigarh, Lucknow, Coimbatore, Vizag, and Kochi.',
+    a: 'We recruit across metro hubs like Mumbai and 30+ Tier 2 cities in India—including Pune, Jaipur, Indore, Surat, Nagpur, Chandigarh, Lucknow, Coimbatore, Vizag, and Kochi.',
   },
   {
     q: 'What is the difference between your Contract Staffing and RPO models?',
@@ -19,10 +19,6 @@ const FAQ_ITEMS = [
   {
     q: 'How do you maintain shortlist quality at 48-hour speed?',
     a: 'Every role goes through domain-specific JD calibration, AI-assisted CV scoring against role parameters, and structured technical/cultural screening by sector recruiters before reaching your desk.',
-  },
-  {
-    q: 'Do you handle statutory compliance and payroll for contract hires?',
-    a: 'Yes. For all contract staffing mandates, Closure Point Solutions manages onboarding, payroll processing, PF/ESIC compliance, and contract renewals end to end.',
   },
 ];
 

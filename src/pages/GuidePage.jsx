@@ -25,10 +25,16 @@ const GuidePage = ({ slug }) => {
       '@type': 'EmploymentAgency',
       name: 'Closure Point Solutions',
       url: 'https://closurepointsolutions.com',
-      founder: {
-        '@type': 'Person',
-        name: 'Richard Robbin',
-      },
+      founder: [
+        {
+          '@type': 'Person',
+          name: 'Richard Robbin',
+        },
+        {
+          '@type': 'Person',
+          name: 'Sivaramakrishnan',
+        },
+      ],
     },
     areaServed: {
       '@type': 'Country',
@@ -75,7 +81,7 @@ const GuidePage = ({ slug }) => {
             <span>
               <Clock size={14} aria-hidden="true" /> Last Updated: {guide.lastUpdated}
             </span>
-            <span>By Richard Robbin, Founder</span>
+            <span>By Richard Robbin &amp; Sivaramakrishnan, Managing Partners</span>
           </div>
 
           <div className="guide-tldr" role="note" aria-label="Quick Summary">

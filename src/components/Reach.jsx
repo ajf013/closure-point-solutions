@@ -71,7 +71,7 @@ const Reach = () => {
             <div className="reach-map-frame">
               <img
                 src={tier2MapSvg}
-                alt="Map highlighting Closure Point Solutions hiring corridors across 30+ Tier 2 cities in India"
+                alt="Map highlighting Closure Point Solutions hiring corridors across Mumbai and 30+ Tier 2 cities in India"
                 width="640"
                 height="420"
                 loading="lazy"

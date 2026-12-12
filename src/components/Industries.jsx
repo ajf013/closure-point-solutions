@@ -20,6 +20,7 @@ import reAvif480 from '../assets/images/industry-realestate-480.avif';
 import reWebp800 from '../assets/images/industry-realestate-800.webp';
 import reWebp480 from '../assets/images/industry-realestate-480.webp';
 import reJpg from '../assets/images/industry-realestate.jpg';
+import bfsiJpg from '../assets/images/industry-bfsi.jpg';
 
 import './Industries.css';
 
@@ -64,6 +65,23 @@ const Industries = () => {
         webpSrcSet: `${reWebp480} 480w, ${reWebp800} 800w`,
         fallback: reJpg,
         alt: 'Commercial real estate and PropTech project leads reviewing architectural plans',
+      },
+    },
+    {
+      id: 'bfsi',
+      name: 'BFSI — Banking & Financial Services',
+      guidePath: '/bfsi-recruitment',
+      roles: [
+        'Relationship Managers',
+        'Credit & Risk Analysts',
+        'Wealth & Private Banking Advisors',
+        'Branch & Regional Sales Heads',
+        'FinTech Product & Compliance Leads',
+      ],
+      quote: 'Financial services trust is built on precision and domain judgment. We deliver vetted banking, NBFC, and FinTech talent ready to perform from day one.',
+      image: {
+        fallback: bfsiJpg,
+        alt: 'Indian banking and financial services leaders reviewing portfolio analytics in a Mumbai office',
       },
     },
   ];
@@ -132,16 +150,20 @@ const Industries = () => {
                   </div>
                   <div className="ind-media">
                     <picture>
-                      <source
-                        type="image/avif"
-                        srcSet={ind.image.avifSrcSet}
-                        sizes="(max-width: 768px) 100vw, 320px"
-                      />
-                      <source
-                        type="image/webp"
-                        srcSet={ind.image.webpSrcSet}
-                        sizes="(max-width: 768px) 100vw, 320px"
-                      />
+                      {ind.image.avifSrcSet && (
+                        <source
+                          type="image/avif"
+                          srcSet={ind.image.avifSrcSet}
+                          sizes="(max-width: 768px) 100vw, 320px"
+                        />
+                      )}
+                      {ind.image.webpSrcSet && (
+                        <source
+                          type="image/webp"
+                          srcSet={ind.image.webpSrcSet}
+                          sizes="(max-width: 768px) 100vw, 320px"
+                        />
+                      )}
                       <img
                         src={ind.image.fallback}
                         alt={ind.image.alt}
